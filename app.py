@@ -1,5 +1,6 @@
 import streamlit as st
 from pdfread import read_pdf
+from aientry import docclassifier
 st.title("AI-Powered Business Document & Enterprise Workflow Automation")
 st.write("Welcome to our AI-powered platform that streamlines business document management and automates enterprise workflows. Our solution leverages advanced AI technologies to enhance productivity, reduce manual effort, and improve overall efficiency in your organization.")
 workspace_name = st.chat_input("Enter Workspace name")
@@ -11,7 +12,6 @@ if st.button("Process Documents"):
     st.write("Here are the details of the processed documents:")
     for doc in documents:
         st.write(f"File Name: {doc['file_name']}")
-        for page in doc['pages']:
-            st.write("No. of pages: ", len(doc['pages']))
-            st.write(f"Page Number: {page['page_number']}")
-            st.write(f"Text: {page['text']}")
+        st.write(f"Classification: {doc['classification'].doctype}")
+        st.write(f"Reason: {doc['classification'].reason}")
+        

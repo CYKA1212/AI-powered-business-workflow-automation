@@ -1,4 +1,5 @@
 import pymupdf
+from aientry import docclassifier
 def read_pdf(files):
     pdf = []
     docu=[]
@@ -7,6 +8,7 @@ def read_pdf(files):
         pages=[]
         for j, page in enumerate(pdf[i]):
             pages.append({"page_number": j+1, "text": page.get_text()})
-        docu.append({"file_name": files[i].name, "pages": pages})
+        docu.append({"file_name": files[i].name, "pages": pages, "classification": docclassifier({"file_name": files[i].name, "pages": pages})})
+        
 
     return docu
