@@ -14,10 +14,7 @@ if st.button("Process Documents"):
     for doc in documents:
         st.write(f"File Name: {doc['file_name']}")
         st.write(f"Classification: {doc['classification'].file_reference}, Type: {doc['classification'].type}, Parties: {doc['classification'].parties}, Effective Date: {doc['classification'].effective_date}, Version: {doc['classification'].version}")
-        st.write(f"Clauses: {doc['clauses'].doc_id}, Type: {doc['clauses'].clause_type}, Text: {doc['clauses'].text}, Source Span: {doc['clauses'].source_span}")
         st.write(f"Reason for classification: {doc['classification'].reason}")
-        st.write(f"Reason for clause extraction: {doc['clauses'].reason}")
-        for page in doc['pages']:
-            st.write(f"Page Number: {page['page_number']}")
-            st.write(f"Text: {page['text']}")
+        for clause in doc['clauses'].clauses:
+            st.write(f"Clause ID: {clause.cl_id}, Clause Type: {clause.clause_type}, Text: {clause.text}, Source Span: {clause.source_span}")
             

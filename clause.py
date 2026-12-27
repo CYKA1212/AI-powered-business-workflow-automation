@@ -8,12 +8,14 @@ import json
 
 client=genai.Client()
 
-class classifier(BaseModel):
-    doc_id: str
+class clausestructure(BaseModel):
+    cl_id: str
     clause_type: str
-    
     text:str
     source_span:str
+
+class classifier(BaseModel):
+    clauses: list[clausestructure]
     reason: str
 
 models=["gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-helium", "gemini-4-hydrogen"]
