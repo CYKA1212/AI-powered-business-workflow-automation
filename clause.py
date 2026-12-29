@@ -1,9 +1,7 @@
 from google import genai
-import os
 from google.genai import types, errors
 from pydantic import BaseModel
 from typing import Literal
-import json
 
 
 client=genai.Client()
@@ -12,6 +10,7 @@ class clausestructure(BaseModel):
     cl_id: str
     clause_type: str
     text:str
+    page:int
     source_span:str
 
 class classifier(BaseModel):

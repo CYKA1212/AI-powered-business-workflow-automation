@@ -13,8 +13,14 @@ if st.button("Process Documents"):
     st.write("Here are the details of the processed documents:")
     for doc in documents:
         st.write(f"File Name: {doc['file_name']}")
+        st.write("\n")
+        st.write("\n")
         st.write(f"Classification: {doc['classification'].file_reference}, Type: {doc['classification'].type}, Parties: {doc['classification'].parties}, Effective Date: {doc['classification'].effective_date}, Version: {doc['classification'].version}")
+        st.write("\n")
+        st.write("\n")
         st.write(f"Reason for classification: {doc['classification'].reason}")
-        for clause in doc['clauses'].clauses:
-            st.write(f"Clause ID: {clause.cl_id}, Clause Type: {clause.clause_type}, Text: {clause.text}, Source Span: {clause.source_span}")
-            
+        st.write("\n")
+        st.write("\n")
+        for obligation in doc['obligations']:
+            st.write(f"Obligation ID: {obligation.o_id}, Description: {obligation.o_desc}, Responsible Party: {obligation.responsible_party}, Owner: {obligation.owner}, Due Date: {obligation.due_date}, Recurrence: {obligation.recurrence}")
+            st.write("\n")
