@@ -51,7 +51,6 @@ For every identified obligation, extract the following:
 
 4. owner:
     Identify the individual or role within the responsible party who is accountable for ensuring the obligation is fulfilled.
-    Basically To whom is the obligation owed?
     If no specific owner is mentioned, return null.
 
 

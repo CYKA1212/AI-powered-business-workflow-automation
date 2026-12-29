@@ -1,5 +1,5 @@
 import pymupdf
-from aientry import docclassifier
+from classs import docclassifier
 from clause import clausefinder
 from obligation import obfinder
 from obligation import obfinder
