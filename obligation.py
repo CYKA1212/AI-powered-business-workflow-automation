@@ -2,7 +2,7 @@ from google import genai
 from google.genai import types, errors
 from pydantic import BaseModel
 import json
-
+from typing import Optional
 
 client=genai.Client()
 
@@ -11,8 +11,9 @@ class obligationstructure(BaseModel):
     o_desc: str
     responsible_party: str
     owner:str
-    due_date:str
-    recurrence:str
+    due_date:Optional[str]=None
+    date_type:Optional[str]=None
+    recurrence:Optional[str]=None
     reminder_at:str
     source:str
     confidence: float
@@ -63,7 +64,28 @@ For every identified obligation, extract the following:
    Do not calculate or normalize dates at this stage.
    If no deadline is specified, return null.
 
-6. recurrence:
+6. date_type:
+    DEADLINE ANALYSIS:
+
+    For every obligation, analyse its deadline using the surrounding
+    clause context.
+
+    Classify date_type into exactly one of:
+    - Explicit: A specific calendar date.
+    - Relative: A deadline calculated from another date or event.
+    - Recurring: An obligation repeated at regular intervals.
+    - Event-based: A deadline triggered by an event.
+    - Ongoing: An obligation that continues over a period.
+    - Unclear: Deadline cannot be reliably determined.
+
+    Rules:
+    1. Preserve the original deadline wording in due_date.
+    2. Never invent a deadline.
+    3. Do not confuse contract duration with an obligation deadline.
+    4. If no deadline exists, return null.
+    5. If the wording is ambiguous, classify it as Unclear.
+
+7. recurrence:
    Identify whether the obligation is:
    - One-time
    - Daily
@@ -75,20 +97,20 @@ For every identified obligation, extract the following:
    - Other
    Return null if the frequency is not specified.
 
-7. reminder_at:
+8. reminder_at:
    If the obligation specifies a reminder or notification requirement, extract the original text exactly as stated.
 
 
-8. source:
+9. source:
    Include the exact clause ID from which the obligation was extracted.
 
-9. confidence:
+10. confidence:
    Provide a confidence score between 0 and 1 indicating the certainty of the extraction.
    
-10. approval_status:
+11. approval_status:
    Indicate whether the obligation requires approval or confirmation from any party.
 
-11. completion_status:
+12. completion_status:
    Indicate whether the obligation has been completed or fulfilled, if such information is available.
 
 IMPORTANT EXTRACTION RULES:
